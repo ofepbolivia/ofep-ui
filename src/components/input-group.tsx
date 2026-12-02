@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../lib/cn'
 
 const inputGroupVariants = cva(
-  'flex w-full items-stretch overflow-hidden rounded-md border border-border bg-surface-sunken text-foreground transition-colors has-[:focus-visible]:border-b-ring has-[:disabled]:pointer-events-none has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-[var(--ofep-disabled-opacity)] has-[[aria-invalid=true]]:border-destructive/60 has-[[aria-invalid=true]]:has-[:focus-visible]:border-b-destructive',
+  'flex w-full items-stretch overflow-hidden rounded-md border border-border bg-surface-sunken text-foreground transition-colors has-[:focus-visible]:border-b-ring has-[:disabled]:pointer-events-none has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-[var(--ofep-disabled-opacity)] has-[[aria-invalid=true]]:border-destructive/60 has-[[aria-invalid=true]]:has-[:focus-visible]:border-b-destructive [&_[data-slot=input-group-text]+[data-slot=input-group-input]]:pl-0 [&_[data-slot=input-group-input]:has(+[data-slot=input-group-text])]:pr-0',
   {
     variants: {
       size: {
