@@ -27,7 +27,7 @@ Use subtle borders and semantic elevation. Avoid dramatic shadows and isolated w
 
 ## Typography
 
-Inter Variable is the interface typeface. Use weight, tracking, line height, and hierarchy instead of adding a decorative font. Titles use tight tracking and semibold weight. Supporting copy uses relaxed line height. Numeric data uses tabular figures when its meaning is known.
+Source Sans 3 Variable is the interface typeface. Use weight, tracking, line height, and hierarchy instead of adding a decorative font. Titles use tight tracking and semibold weight. Supporting copy uses relaxed line height. Numeric data uses tabular figures when its meaning is known.
 
 ## Spacing And Sizing
 

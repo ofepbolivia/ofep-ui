@@ -85,27 +85,39 @@ For application-specific layout, use the application's own CSS, inline styles, o
 <Card style={{ maxWidth: 480 }} />
 ```
 
-## Typography (required)
+## Typography
 
-The package expects **Inter** to be loaded by the consuming application. The font is not bundled to keep the distributed package small and to avoid forcing a font on projects that already manage their own typography.
-
-Load it once, before the package stylesheet:
+**Source Sans 3** is bundled with the package. Import the stylesheet and it is already available, no extra dependency and no extra configuration:
 
 ```tsx
-import '@fontsource-variable/inter'
 import '@ofep-ui/react/styles.css'
 ```
 
-If Inter is missing, the browser falls back to the system stack. Text metrics and optical centering then change noticeably, especially inside buttons and other fixed-height controls.
+The stylesheet registers the variable font (weights 200–900, normal and italic, latin and latin-ext subsets) from `@ofep-ui/react/dist/fonts/`. Browsers only download the files whose `unicode-range` matches the content, so latin-ext is never fetched for Spanish-only text.
+
+If your application already manages its own typography, import the stylesheet without the font:
+
+```tsx
+import '@ofep-ui/react/styles-base.css'
+```
+
+Both entries ship identical tokens and utilities. The only difference is the four `@font-face` rules. `styles-base.css` still sets `--font-sans` to Source Sans 3, so the font must be provided by the application:
+
+```tsx
+import '@fontsource-variable/source-sans-3'
+import '@ofep-ui/react/styles-base.css'
+```
 
 The token is:
 
 ```css
---font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system,
-  BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+--font-sans: "Source Sans 3 Variable", "Source Sans 3", ui-sans-serif, system-ui,
+  -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 ```
 
-Storybook already loads Inter so component previews match the intended rendering.
+If the family is missing, the browser falls back to the system stack. Text metrics and optical centering then change noticeably, especially inside buttons and other fixed-height controls.
+
+Source Sans 3 is licensed under the SIL Open Font License 1.1. The license ships at `@ofep-ui/react/dist/fonts/OFL.txt`. Storybook uses the bundled files, so component previews match the intended rendering.
 
 ## Theming
 

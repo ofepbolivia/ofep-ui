@@ -1,7 +1,6 @@
 import type { Preview } from '@storybook/react-vite'
 import type { ReactNode } from 'react'
 import { useEffect } from 'react'
-import '@fontsource-variable/inter'
 import { cn } from '../../src/lib/cn'
 import '../../src/styles.css'
 
