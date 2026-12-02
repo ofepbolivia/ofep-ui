@@ -30,7 +30,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Modal window that renders the page underneath inert. Compose `Dialog` > `DialogTrigger` + `DialogContent`, and always include `DialogTitle` and `DialogDescription` for screen readers. `DialogContent` portals to the body and traps focus. `size` supports `sm | md | lg | xl | 2xl | 3xl | 4xl | full` and defaults to `lg`.',
+          'Modal window that renders the page underneath inert. Compose `Dialog` > `DialogTrigger` + `DialogContent`, and always include `DialogTitle` and `DialogDescription` for screen readers. `DialogContent` portals to the body and traps focus. `size` supports `sm | md | lg | xl | 2xl | 3xl | 4xl | full` and defaults to `lg`. Set `divided` to add a hairline between header, body, and footer; it is off by default because short dialogs read better with whitespace alone.',
       },
     },
   },
@@ -64,6 +64,35 @@ export const Confirmation: Story = {
             <Button variant="secondary">Cancel</Button>
           </DialogClose>
           <Button>Submit</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  ),
+}
+
+export const Divided: Story = {
+  render: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Open divided dialog</Button>
+      </DialogTrigger>
+      <DialogContent divided>
+        <DialogHeader>
+          <DialogTitle>Review request</DialogTitle>
+          <DialogDescription>
+            Header and footer are separated from the body with inset rules. Use it when the dialog
+            has clearly different zones or a body long enough to need structure.
+          </DialogDescription>
+        </DialogHeader>
+        <p className="text-sm leading-relaxed">
+          The body keeps the dialog padding, so the rules align with the content box instead of the
+          dialog edge. Short dialogs usually read better without them.
+        </p>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="secondary">Cancel</Button>
+          </DialogClose>
+          <Button>Approve</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
