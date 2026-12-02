@@ -5,7 +5,7 @@ Institutional React design system distributed as a single Git-installed package.
 ## Installation
 
 ```bash
-pnpm add https://github.com/ofepbolivia/ofep-ui.git#v0.2.0
+pnpm add https://github.com/ofepbolivia/ofep-ui.git#v0.3.0
 ```
 
 Use Git tags for reproducible installs. Avoid installing from `main` in production applications.
